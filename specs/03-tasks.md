@@ -20,7 +20,7 @@
 
 ---
 
-## [ ] T1 · Scaffolding del proyecto
+## [x] T1 · Scaffolding del proyecto
 
 **Objetivo:** un proyecto Spring Boot 4.1 vacío que compila y arranca.
 

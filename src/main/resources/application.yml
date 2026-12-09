@@ -1,0 +1,10 @@
+spring:
+  application.name: prices-service
+  datasource:
+    url: jdbc:h2:mem:pricesdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate.ddl-auto: none     # el esquema lo define schema.sql
+    open-in-view: false
+  h2.console.enabled: true       # /h2-console, para que el evaluador pueda inspeccionar los datos (requiere spring-boot-h2console)
