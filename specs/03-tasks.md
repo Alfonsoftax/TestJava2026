@@ -147,6 +147,7 @@
   - Límite inclusivo (18:30:00 → tarifa 2).
   - 404 sin precio (2019) y 404 con producto inexistente.
   - `@ParameterizedTest` de los 400: sin `brandId`, fecha `14/06/2020`, `productId=abc` y `productId=-1`. Todos con `application/problem+json`.
+  - El 400 de `productId=-1` comprueba además el `detail` exacto: `productId: must be greater than or equal to 1` (`02-design.md §8`). No se prueba en `PriceControllerTest`, porque en el slice `@WebMvcTest` no está garantizado que se aplique la validación por AOP.
 
 **Hecho cuando:**
 - `mvn clean verify` ejecuta `PriceApiIT` con Failsafe y todo está en verde.

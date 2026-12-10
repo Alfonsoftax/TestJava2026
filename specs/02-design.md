@@ -349,6 +349,9 @@ spring:
     hibernate.ddl-auto: none     # el esquema lo define schema.sql
     open-in-view: false
   h2.console.enabled: true       # /h2-console, para que el evaluador pueda inspeccionar los datos (requiere spring-boot-h2console)
+  web:
+    locale: en                   # mensajes de validación siempre en inglés, sea cual sea el locale de la JVM (§8)
+    locale-resolver: fixed       # ignora Accept-Language
 springdoc:                       # se añade en T2
   swagger-ui:
     url: /openapi.yaml           # Swagger UI muestra el contrato real, no uno inferido del código
@@ -366,7 +369,13 @@ springdoc:                       # se añade en T2
 | `MethodArgumentTypeMismatchException` | Fecha o id con formato inválido | 400 | Clase base |
 | `HandlerMethodValidationException` | `@Min(1)` si la validación la hace Spring MVC en lugar de AOP | 400 | Clase base |
 
-Solo se escriben dos handlers. El resto ya lo resuelve `ResponseEntityExceptionHandler`. **Punto de riesgo:** el camino que siga la validación de `@Min` lo decide el `@Validated` generado. El test e2e de `productId=-1` tiene que dar 400; si da 500, se para y se consulta.
+Solo se escriben dos handlers. El resto ya lo resuelve `ResponseEntityExceptionHandler`.
+
+**`detail` del 400 por `ConstraintViolationException`.** Tiene el formato `<parámetro>: <mensaje>`, por ejemplo `productId: must be greater than or equal to 1`.
+- El nombre del parámetro sale del último nodo del *property path* de cada `ConstraintViolation`, así que no se exponen nombres de métodos Java (`getApplicablePrice.productId`).
+- Si hay varias violaciones, se ordenan y se unen con `; `, para que el resultado sea determinista.
+- Los mensajes salen siempre en inglés, gracias a `spring.web.locale: en` y `spring.web.locale-resolver: fixed` (§7.4). El `LocalValidatorFactoryBean` interpola con el locale de `LocaleContextHolder`, que con el resolver `fixed` no depende ni del locale de la JVM ni de `Accept-Language`.
+- Motivo: una respuesta determinista y sin detalles internos. **Punto de riesgo:** el camino que siga la validación de `@Min` lo decide el `@Validated` generado. El test e2e de `productId=-1` tiene que dar 400; si da 500, se para y se consulta.
 
 ## 9. Estrategia de tests
 
