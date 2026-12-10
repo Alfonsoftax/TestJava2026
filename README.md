@@ -83,8 +83,6 @@ Content-Type: application/problem+json
 {"detail":"productId: must be greater than or equal to 1","instance":"/api/v1/prices","status":400,"title":"Bad Request"}
 ```
 
-Los mensajes de validación salen siempre en inglés (`spring.web.locale=en`, resolver `fixed`), sea cual sea el locale de la JVM o la cabecera `Accept-Language`.
-
 > **Windows (PowerShell):** usa `curl.exe` en lugar de `curl`, porque `curl` es un alias de `Invoke-WebRequest`. El resto de comandos es igual.
 
 ## Tests
