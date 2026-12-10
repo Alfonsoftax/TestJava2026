@@ -88,19 +88,24 @@ Parent: `org.springframework.boot:spring-boot-starter-parent` 4.1.x. Propiedad `
 | `spring-boot-starter-data-jpa-test` | test | Boot | `@DataJpaTest` | T4 |
 | `spring-boot-starter-webmvc-test` | test | Boot | `@WebMvcTest` | T5 |
 | `io.rest-assured:rest-assured` | test | `rest-assured.version` 7.x | E2E (Boot 4 no lo gestiona) | T6 |
+| `io.rest-assured:json-path-gpath` | test | `rest-assured.version` | Motor de rutas GPath para `body("price", ...)`. Desde la 7.0.0, RestAssured ya no incluye Groovy ni ningún motor de rutas | T6 |
 | `com.tngtech.archunit:archunit-junit5` | test | `archunit.version` 1.x | Test de arquitectura | T7 |
 
 | Plugin | Versión | Tarea |
 |---|---|---|
 | `spring-boot-maven-plugin` | Boot | T1 |
 | `org.openapitools:openapi-generator-maven-plugin` | `openapi-generator.version` 7.x ≥ 7.16 | T2 |
-| `maven-failsafe-plugin` (goals `integration-test` y `verify`) | Boot | T6 |
+| `maven-failsafe-plugin` (goals `integration-test` y `verify`, y el mismo `argLine` que Surefire) | Boot | T6 |
 | `maven-dependency-plugin` (goal `properties`) | Boot | T3 |
 | `maven-surefire-plugin` (`argLine` con `@{argLine} -javaagent:${org.mockito:mockito-core:jar} -Xshare:off` y la propiedad `<argLine/>` vacía) | Boot | T3 |
 
 Mockito se carga como agente Java en Surefire porque es la recomendación oficial de Mockito para JDK 21+. Así se elimina el *self-attaching* y los avisos de *dynamic agent loading*. La configuración es la de la documentación de Mockito (§0.3 del Javadoc de `Mockito`). La propiedad `argLine` vacía hace falta para que `@{argLine}` se resuelva. Spring Boot 4.1 no ofrece nada para esto en el parent: solo gestiona las versiones de los plugins.
 
 `-Xshare:off` desactiva CDS solo en la JVM de los tests. Con el agente de Mockito, la JVM no puede usar CDS para las clases de aplicación y lo avisa en cada ejecución.
+
+Failsafe lleva el mismo `argLine`: `@SpringBootTest` también inicializa Mockito, por el soporte de `@MockitoBean`, y sin el agente vuelven los mismos avisos en la ejecución de los `*IT`.
+
+RestAssured 7.0.0 con `json-path-gpath` funciona con el Groovy (5.0.8) y el Jackson 3 (3.1.8) que fija Boot 4.1.3: se ha comprobado con un IT antes de adoptarlo (ADR-05).
 
 Cada dependencia se añade **en la tarea que la necesita**, no antes.
 
@@ -395,7 +400,7 @@ Notas sobre Boot 4 (verificar en la documentación de 4.1 antes de usarlas):
 - `@LocalServerPort`: comprobar su paquete en Boot 4.1.
 
 Notas sobre `PriceApiIT`:
-- JsonPath se configura con `NumberReturnType.BIG_DECIMAL` y los precios se comparan con `comparesEqualTo(new BigDecimal("25.45"))`, para evitar los problemas de precisión de `float`.
+- JsonPath se configura con `NumberReturnType.BIG_DECIMAL` y los precios se comparan con `comparesEqualTo(new BigDecimal("25.45"))`, para evitar los problemas de precisión de `float`. En RestAssured 7 es `io.restassured.common.config.NumberReturnType` y se pasa con `JsonConfig.jsonConfig().numberReturnType(...)`.
 - El escenario de empate solo se prueba en unitarios, porque los datos iniciales no tienen empates. No se añaden datos artificiales a `data.sql`.
 
 ## 10. Entrega

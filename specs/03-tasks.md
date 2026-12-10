@@ -130,7 +130,7 @@
 
 ---
 
-## [ ] T6 · Tests end-to-end
+## [x] T6 · Tests end-to-end
 
 **Objetivo:** verificar **todos** los escenarios de `01-requirements.md §7` contra la aplicación real.
 
