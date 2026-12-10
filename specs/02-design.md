@@ -406,6 +406,9 @@ Notas sobre `PriceApiIT`:
 ## 10. Entrega
 
 - **Dockerfile** multi-stage: `maven:3.9-eclipse-temurin-21` para compilar y `eclipse-temurin:21-jre-alpine` para ejecutar, con un usuario no root. También un `.dockerignore`.
+  - **El build de la imagen no ejecuta tests** (`mvn package -DskipTests`). Ya los ejecuta `mvn clean verify`, así que repetirlos solo alargaría el build y obligaría a levantar la app dentro de Docker para los `*IT`.
+  - **Capa de dependencias aparte del código.** Primero se copia `pom.xml` y se ejecuta `mvn dependency:go-offline`; después se copia `src/`. Si solo cambia el código, Docker reutiliza la capa de dependencias de la caché.
+  - Usuario no root (`app`) y `EXPOSE 8080`. No hay `HEALTHCHECK`, porque no hay Actuator, ni flags de JVM, porque Java 21 ya respeta los límites de memoria y CPU del contenedor.
 - **README**: requisitos, `mvn spring-boot:run`, `docker build/run`, URLs (API, Swagger UI, H2 console), ejemplos con `curl` de T1–T5, cómo ejecutar los tests, arquitectura y resumen de los ADR.
 
 ## 11. Decisiones de arquitectura (ADR)

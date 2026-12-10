@@ -172,7 +172,7 @@
 
 ---
 
-## [ ] T8 · Docker
+## [x] T8 · Docker
 
 **Ficheros** (ver `02-design.md §10`):
 - `Dockerfile` multi-stage, con usuario no root y `EXPOSE 8080`.
