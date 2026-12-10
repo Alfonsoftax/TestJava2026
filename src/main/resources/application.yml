@@ -8,3 +8,6 @@ spring:
     hibernate.ddl-auto: none     # el esquema lo define schema.sql
     open-in-view: false
   h2.console.enabled: true       # /h2-console, para que el evaluador pueda inspeccionar los datos (requiere spring-boot-h2console)
+springdoc:                       # se añade en T2
+  swagger-ui:
+    url: /openapi.yaml           # Swagger UI muestra el contrato real, no uno inferido del código

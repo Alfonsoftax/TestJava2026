@@ -39,7 +39,7 @@
 
 ---
 
-## [ ] T2 · Contrato OpenAPI y generación de código (API first)
+## [x] T2 · Contrato OpenAPI y generación de código (API first)
 
 **Objetivo:** el contrato es la fuente de verdad y genera la interfaz `PricesApi` y el DTO `PriceResponse`.
 

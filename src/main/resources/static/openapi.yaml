@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info:
+  title: Prices API
+  description: Returns the price that applies to a product of a brand at a given date.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Prices
+paths:
+  /api/v1/prices:
+    get:
+      tags: [Prices]
+      operationId: getApplicablePrice
+      summary: Get the price that applies at a given date
+      parameters:
+        - name: applicationDate
+          in: query
+          required: true
+          description: Application date, ISO-8601 without offset.
+          schema: { type: string, format: date-time }
+          example: "2020-06-14T10:00:00"
+        - name: productId
+          in: query
+          required: true
+          schema: { type: integer, format: int64, minimum: 1 }
+          example: 35455
+        - name: brandId
+          in: query
+          required: true
+          schema: { type: integer, format: int64, minimum: 1 }
+          example: 1
+      responses:
+        "200":
+          description: Applicable price found.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PriceResponse" }
+        "400":
+          description: Invalid or missing parameters.
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "404":
+          description: No price applies for the given criteria.
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+components:
+  schemas:
+    PriceResponse:
+      type: object
+      required: [productId, brandId, priceList, startDate, endDate, price, currency]
+      properties:
+        productId: { type: integer, format: int64, example: 35455 }
+        brandId:   { type: integer, format: int64, example: 1 }
+        priceList: { type: integer, format: int32, example: 1 }
+        startDate: { type: string, format: date-time, example: "2020-06-14T00:00:00" }
+        endDate:   { type: string, format: date-time, example: "2020-12-31T23:59:59" }
+        price:     { type: number, example: 35.50 }
+        currency:  { type: string, description: ISO 4217 code, example: EUR }
+    Problem:
+      type: object
+      description: RFC 7807 Problem Details.
+      properties:
+        type:     { type: string, example: about:blank }
+        title:    { type: string, example: Not Found }
+        status:   { type: integer, example: 404 }
+        detail:   { type: string }
+        instance: { type: string, example: /api/v1/prices }
