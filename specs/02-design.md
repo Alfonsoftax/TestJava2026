@@ -69,8 +69,10 @@ src/test/java/com/inditex/pricing
 ├── infrastructure/adapter/out/persistence/PricePersistenceAdapterTest.java
 └── e2e/PriceApiIT.java
 
-target/generated-sources/openapi  ← PricesApi y PriceResponse (generados, no versionados)
+target/generated-sources/openapi  ← PricesApi, PriceResponse y Problem (generados, no versionados)
 ```
+
+`Problem` no se usa en el código: documenta el contrato de error, y los errores se devuelven como `ProblemDetail` (§8).
 
 ## 3. Dependencias Maven
 
@@ -83,7 +85,7 @@ Parent: `org.springframework.boot:spring-boot-starter-parent` 4.1.x. Propiedad `
 | `spring-boot-starter-validation` | compile | Boot | `@NotNull` y `@Min` del contrato | T1 |
 | `spring-boot-h2console` | compile | Boot | Consola H2 (en Boot 4 es un módulo propio, sin starter) | T1 |
 | `com.h2database:h2` | runtime | Boot | BD en memoria | T1 |
-| `spring-boot-starter-test` | test | Boot | JUnit 5, Mockito, AssertJ | T1 |
+| `spring-boot-starter-test` | test | Boot | JUnit Jupiter 6, Mockito, AssertJ | T1 |
 | `org.springdoc:springdoc-openapi-starter-webmvc-ui` | compile | `springdoc.version` 3.x | Swagger UI | T2 |
 | `spring-boot-starter-data-jpa-test` | test | Boot | `@DataJpaTest` | T4 |
 | `spring-boot-starter-webmvc-test` | test | Boot | `@WebMvcTest` | T5 |
@@ -351,15 +353,15 @@ spring:
     username: sa
     password:
   jpa:
-    hibernate.ddl-auto: none     # el esquema lo define schema.sql
+    hibernate.ddl-auto: none     # the schema is defined by schema.sql
     open-in-view: false
-  h2.console.enabled: true       # /h2-console, para que el evaluador pueda inspeccionar los datos (requiere spring-boot-h2console)
+  h2.console.enabled: true       # /h2-console, so the data can be inspected (requires spring-boot-h2console)
   web:
-    locale: en                   # mensajes de validación siempre en inglés, sea cual sea el locale de la JVM (§8)
-    locale-resolver: fixed       # ignora Accept-Language
-springdoc:                       # se añade en T2
+    locale: en                   # validation messages always in English, whatever the JVM locale (02-design.md §8)
+    locale-resolver: fixed       # ignores Accept-Language
+springdoc:
   swagger-ui:
-    url: /openapi.yaml           # Swagger UI muestra el contrato real, no uno inferido del código
+    url: /openapi.yaml           # Swagger UI shows the real contract, not one inferred from the code
 ```
 
 ## 8. Gestión de errores
@@ -397,7 +399,7 @@ Notas sobre Boot 4 (verificar en la documentación de 4.1 antes de usarlas):
 - `@DataJpaTest` está en el paquete `org.springframework.boot.data.jpa.test.autoconfigure` (módulo `spring-boot-data-jpa-test`).
 - `@WebMvcTest` está en `org.springframework.boot.webmvc.test.autoconfigure` (módulo `spring-boot-webmvc-test`).
 - `@MockitoBean` está en `org.springframework.test.context.bean.override.mockito` (Spring Framework).
-- `@LocalServerPort`: comprobar su paquete en Boot 4.1.
+- `@LocalServerPort` está en `org.springframework.boot.test.web.server` (verificado en Boot 4.1.3).
 
 Notas sobre `PriceApiIT`:
 - JsonPath se configura con `NumberReturnType.BIG_DECIMAL` y los precios se comparan con `comparesEqualTo(new BigDecimal("25.45"))`, para evitar los problemas de precisión de `float`. En RestAssured 7 es `io.restassured.common.config.NumberReturnType` y se pasa con `JsonConfig.jsonConfig().numberReturnType(...)`.

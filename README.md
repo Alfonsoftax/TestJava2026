@@ -129,7 +129,7 @@ src/main/resources
 └── static/openapi.yaml                        contrato; fuente de verdad y origen de Swagger UI
 ```
 
-`PricesApi` y `PriceResponse` se generan a partir de `openapi.yaml` en `target/generated-sources/openapi`, con `openapi-generator-maven-plugin`. No se versionan ni se editan.
+`PricesApi`, `PriceResponse` y `Problem` se generan a partir de `openapi.yaml` en `target/generated-sources/openapi`, con `openapi-generator-maven-plugin`. No se versionan ni se editan. `Problem` no se usa en el código: documenta el contrato de error, y los errores se devuelven como `ProblemDetail`.
 
 ## Decisiones de diseño
 
@@ -158,7 +158,7 @@ Resumen de los ADR. El detalle, con las alternativas descartadas, está en [spec
 
 ## Metodología
 
-Desarrollado con Spec-Driven Development. Los requisitos, el diseño y las decisiones de arquitectura (specs/) los definí y aprobé yo, apoyándome en IA para su redacción. La implementación se hizo con Claude Code, tarea a tarea, con revisión y verificación manual de cada una. El historial de commits refleja ese proceso: un commit por tarea.
+Desarrollado con Spec-Driven Development. Los requisitos, el diseño y las decisiones de arquitectura (specs/) los definí y aprobé yo, apoyándome en IA para su redacción. La implementación se hizo con Claude Code, tarea a tarea, con revisión y verificación manual de cada una. Cada commit indica la tarea a la que pertenece (T1–T9), así que el historial muestra el proceso tarea a tarea.
 
 Las specs están en [`specs/`](specs/):
 

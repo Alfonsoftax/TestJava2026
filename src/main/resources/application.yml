@@ -5,12 +5,12 @@ spring:
     username: sa
     password:
   jpa:
-    hibernate.ddl-auto: none     # el esquema lo define schema.sql
+    hibernate.ddl-auto: none     # the schema is defined by schema.sql
     open-in-view: false
-  h2.console.enabled: true       # /h2-console, para que el evaluador pueda inspeccionar los datos (requiere spring-boot-h2console)
+  h2.console.enabled: true       # /h2-console, so the data can be inspected (requires spring-boot-h2console)
   web:
-    locale: en                   # mensajes de validación siempre en inglés, sea cual sea el locale de la JVM (§8)
-    locale-resolver: fixed       # ignora Accept-Language
-springdoc:                       # se añade en T2
+    locale: en                   # validation messages always in English, whatever the JVM locale (02-design.md §8)
+    locale-resolver: fixed       # ignores Accept-Language
+springdoc:
   swagger-ui:
-    url: /openapi.yaml           # Swagger UI muestra el contrato real, no uno inferido del código
+    url: /openapi.yaml           # Swagger UI shows the real contract, not one inferred from the code

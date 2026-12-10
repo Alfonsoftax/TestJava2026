@@ -24,7 +24,7 @@
 | Base de datos | H2 en memoria | |
 | Contrato | OpenAPI 3.0.3 + `openapi-generator-maven-plugin` 7.x (≥ 7.16) | Con `useSpringBoot4` y `useJackson3` |
 | Documentación | springdoc-openapi 3.x (compatible con Boot 4.1) | Swagger UI |
-| Tests | JUnit 5, Mockito, AssertJ (de `spring-boot-starter-test`), RestAssured 7.x, ArchUnit 1.x | |
+| Tests | JUnit Jupiter 6, Mockito, AssertJ (de `spring-boot-starter-test`), RestAssured 7.x, ArchUnit 1.x | |
 
 No se usa Lombok porque los `record` de Java 21 cubren lo que haría falta. Tampoco se usa MapStruct: solo hay dos mappers y son triviales (ADR-07).
 
@@ -48,7 +48,7 @@ No se usa Lombok porque los `record` de Java 21 cubren lo que haría falta. Tamp
 - Dinero en `BigDecimal` y fechas en `LocalDateTime`. Nunca `double` ni `java.util.Date`.
 - `Optional` solo como retorno. Nunca como parámetro ni como campo.
 - Las versiones que no gestiona Spring Boot van en `<properties>` del pom (`*.version`).
-- Commits con Conventional Commits, uno por tarea y con su ID: `feat(T3): ...`, `build(T1): ...`.
+- Commits con Conventional Commits; cada commit lleva el ID de su tarea: `feat(T3): ...`, `build(T1): ...`.
 - Las reglas de calidad (imports sin usar, código muerto, warnings) se aplican al código escrito a mano, no a `target/generated-sources`.
 
 ## 5. Reglas de testing
