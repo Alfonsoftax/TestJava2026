@@ -33,7 +33,7 @@ El build de la imagen no ejecuta los tests (`-DskipTests`), porque ya los ejecut
 | API | `http://localhost:8080/api/v1/prices` |
 | Swagger UI | `http://localhost:8080/swagger-ui.html` |
 | Contrato OpenAPI | `http://localhost:8080/openapi.yaml` |
-| Consola H2 | `http://localhost:8080/h2-console`. JDBC URL `jdbc:h2:mem:pricesdb`, usuario `sa`, contraseña vacía |
+| Consola H2 | `http://localhost:8080/h2-console`. Solo al arrancar con Maven: con Docker, H2 rechaza las conexiones que no vienen de `localhost` y no se habilitan (`webAllowOthers`). JDBC URL `jdbc:h2:mem:pricesdb`, usuario `sa`, contraseña vacía |
 
 ## API
 
