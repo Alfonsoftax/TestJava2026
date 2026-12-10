@@ -96,9 +96,11 @@ Parent: `org.springframework.boot:spring-boot-starter-parent` 4.1.x. Propiedad `
 | `org.openapitools:openapi-generator-maven-plugin` | `openapi-generator.version` 7.x ≥ 7.16 | T2 |
 | `maven-failsafe-plugin` (goals `integration-test` y `verify`) | Boot | T6 |
 | `maven-dependency-plugin` (goal `properties`) | Boot | T3 |
-| `maven-surefire-plugin` (`argLine` con `@{argLine} -javaagent:${org.mockito:mockito-core:jar}` y la propiedad `<argLine/>` vacía) | Boot | T3 |
+| `maven-surefire-plugin` (`argLine` con `@{argLine} -javaagent:${org.mockito:mockito-core:jar} -Xshare:off` y la propiedad `<argLine/>` vacía) | Boot | T3 |
 
 Mockito se carga como agente Java en Surefire porque es la recomendación oficial de Mockito para JDK 21+. Así se elimina el *self-attaching* y los avisos de *dynamic agent loading*. La configuración es la de la documentación de Mockito (§0.3 del Javadoc de `Mockito`). La propiedad `argLine` vacía hace falta para que `@{argLine}` se resuelva. Spring Boot 4.1 no ofrece nada para esto en el parent: solo gestiona las versiones de los plugins.
+
+`-Xshare:off` desactiva CDS solo en la JVM de los tests. Con el agente de Mockito, la JVM no puede usar CDS para las clases de aplicación y lo avisa en cada ejecución.
 
 Cada dependencia se añade **en la tarea que la necesita**, no antes.
 
