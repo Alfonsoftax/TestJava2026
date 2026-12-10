@@ -107,7 +107,7 @@
 
 ---
 
-## [ ] T5 · Adaptador REST y gestión de errores
+## [x] T5 · Adaptador REST y gestión de errores
 
 **Objetivo:** exponer el caso de uso por HTTP según el contrato.
 
