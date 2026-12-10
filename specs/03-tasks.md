@@ -208,4 +208,4 @@
 
 - [x] `mvn clean verify` en verde desde un clon limpio.
 - [x] Revisión final contra `00-constitution.md`: sin código muerto, sin imports sin usar y sin dependencias sobrantes.
-- [ ] Repositorio público en GitHub con historial de commits por tarea.
+- [x] Repositorio público en GitHub con historial de commits por tarea.
