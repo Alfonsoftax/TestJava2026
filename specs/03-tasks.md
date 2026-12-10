@@ -57,7 +57,7 @@
 
 ---
 
-## [ ] T3 · Dominio y aplicación
+## [x] T3 · Dominio y aplicación
 
 **Objetivo:** la lógica de negocio, sin ningún framework.
 
