@@ -267,7 +267,10 @@ components:
 | `openApiNullable` | `false` | Evita la dependencia `jackson-databind-nullable` |
 | `documentationProvider` / `annotationLibrary` | `none` | La documentación es el propio yaml |
 | `typeMappings` | `OffsetDateTime=LocalDateTime` | RN-01: fechas sin zona horaria |
-| `importMappings` | `java.time.OffsetDateTime=java.time.LocalDateTime` | Acompaña al anterior |
+| `importMappings` | `OffsetDateTime=java.time.LocalDateTime` | Acompaña al anterior: la clave es el nombre del tipo, así desaparece el import de `OffsetDateTime` en `PricesApi`. En los DTOs se queda porque `model.mustache` lo importa siempre |
+| `generateJsonIncludeAnnotations` | `false` | Es el valor por defecto efectivo. Se declara para eliminar el warning del generador (≥ 7.24) |
+| `generateJsonSetterNullsAnnotations` | `false` | Es el valor por defecto efectivo. Se declara para eliminar el warning del generador (≥ 7.24) |
+| `useJspecify` | `true` | Spring 7 depreca `org.springframework.lang` en favor de JSpecify, que ya llega de forma transitiva con `spring-core`. Los DTOs usan `org.jspecify.annotations.Nullable` y desaparece el warning de deprecación |
 
 **Verificación obligatoria tras generar** (`target/generated-sources/openapi`):
 - (a) los parámetros son `LocalDateTime applicationDate, Long productId, Long brandId`, en ese orden;

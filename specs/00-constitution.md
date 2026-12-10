@@ -49,6 +49,7 @@ No se usa Lombok porque los `record` de Java 21 cubren lo que haría falta. Tamp
 - `Optional` solo como retorno. Nunca como parámetro ni como campo.
 - Las versiones que no gestiona Spring Boot van en `<properties>` del pom (`*.version`).
 - Commits con Conventional Commits, uno por tarea y con su ID: `feat(T3): ...`, `build(T1): ...`.
+- Las reglas de calidad (imports sin usar, código muerto, warnings) se aplican al código escrito a mano, no a `target/generated-sources`.
 
 ## 5. Reglas de testing
 
