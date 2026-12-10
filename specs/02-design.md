@@ -319,7 +319,7 @@ CREATE INDEX IDX_PRICES_LOOKUP ON PRICES (BRAND_ID, PRODUCT_ID, START_DATE, END_
 
 ### 7.3 Mapeo
 
-- `PriceEntity`: `@Entity @Table(name = "PRICES")`, con `@Column(name = ...)` explícito en todos los campos, constructor `protected` sin argumentos (lo exige JPA), solo getters y un método `toDomain()`.
+- `PriceEntity`: `@Entity @Table(name = "PRICES")`, con `@Column(name = ...)` explícito en todos los campos, constructor `protected` sin argumentos (lo exige JPA), sin setters ni getters y con un único método `toDomain()` (los getters no tendrían uso, `00-constitution.md §1.2`).
 - `SpringDataPriceRepository extends Repository<PriceEntity, Long>`. Se extiende `Repository` y no `JpaRepository` para exponer solo lo que se usa (RNF-05).
 
 ```java

@@ -83,7 +83,7 @@
 
 ---
 
-## [ ] T4 · Adaptador de persistencia
+## [x] T4 · Adaptador de persistencia
 
 **Objetivo:** obtener las tarifas candidatas de H2.
 
