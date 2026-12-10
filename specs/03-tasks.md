@@ -184,7 +184,7 @@
 
 ---
 
-## [ ] T9 · README
+## [x] T9 · README
 
 **Ficheros:**
 - `README.md` en español, con:
