@@ -155,7 +155,7 @@
 
 ---
 
-## [ ] T7 · Test de arquitectura
+## [x] T7 · Test de arquitectura
 
 **Objetivo:** que el build falle si se rompe la arquitectura hexagonal.
 
