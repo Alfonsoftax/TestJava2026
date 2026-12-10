@@ -168,7 +168,7 @@
 
 **Hecho cuando:**
 - El test está en verde.
-- Se ha comprobado **manualmente** que falla si se añade temporalmente un `import org.springframework...` en `Price`. Después se revierte ese cambio.
+- Se ha comprobado **manualmente** que falla si se añade temporalmente en `Price` un **uso real** de una clase de `org.springframework..`, por ejemplo una llamada a `org.springframework.util.Assert.notNull(...)` en el constructor compacto. Después se revierte ese cambio. Un `import` sin usar no basta: ArchUnit analiza bytecode y el import no llega al `.class`, así que el test pasaría.
 
 ---
 
